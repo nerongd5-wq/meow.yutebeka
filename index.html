@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tracker SNBT</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4DB6AC">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tracker SNBT">
+
 <meta name="claude:search" content="Halaman belajar pribadi untuk persiapan UTBK-SNBT. Berisi timer belajar, streak harian seperti api TikTok, daftar tugas, flashcard dengan pengulangan berjarak, dan pencatat skor tryout per subtes (PU, PPU, PBM, PK, LBI, LBE, PM) dengan grafik naik turun. Mirip study tracker, habit tracker atau aplikasi Pomodoro, dengan tema terang dan gelap.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
@@ -1036,6 +1044,7 @@ if(window.ResizeObserver){
   new ResizeObserver(function(){var w=$('avg-chart').clientWidth;if(w&&w!==lastW){lastW=w;renderAvgChart();}}).observe($('avg-chart'));
 }
 initStore();
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(function(){});}
 })();
 </script>
 </body>
