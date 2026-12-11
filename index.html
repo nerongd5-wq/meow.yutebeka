@@ -251,7 +251,47 @@ details summary{cursor:pointer;font-weight:600;font-family:var(--font-display)}
 .bub::before{content:"";position:absolute;top:6px;left:9px;width:13px;height:7px;border-radius:50%;background:#fff;opacity:.6;transform:rotate(-30deg)}
 .tabs .bub svg{width:31px;height:31px}
 .tabs a[aria-current="page"] .bub{background:color-mix(in srgb,var(--tc) 55%,var(--surface));transform:translateY(-3px);box-shadow:0 6px 0 color-mix(in srgb,var(--tc) 45%,var(--surface))}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}.tabs a svg{animation:none!important}}
+/* jelly */
+:root{--gl:rgba(255,255,255,.55);--gb:rgba(255,255,255,.75);--blobop:1;--spring:cubic-bezier(.34,1.56,.64,1)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--gl:rgba(255,255,255,.09);--gb:rgba(255,255,255,.2);--blobop:.45}}
+:root[data-theme="dark"]{--gl:rgba(255,255,255,.09);--gb:rgba(255,255,255,.2);--blobop:.45}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--blobop);
+  background:
+   radial-gradient(circle at 8% 6%,color-mix(in srgb,var(--c-pbm) 70%,transparent) 0,transparent 34%),
+   radial-gradient(circle at 92% 14%,color-mix(in srgb,var(--c-pu) 70%,transparent) 0,transparent 36%),
+   radial-gradient(circle at 12% 62%,color-mix(in srgb,var(--c-pk) 65%,transparent) 0,transparent 36%),
+   radial-gradient(circle at 88% 78%,color-mix(in srgb,var(--c-ppu) 70%,transparent) 0,transparent 38%),
+   radial-gradient(circle at 50% 100%,color-mix(in srgb,var(--c-lbe) 65%,transparent) 0,transparent 40%)}
+.card{--col:var(--c-all);position:relative;overflow:hidden}
+.card.timer{--col:var(--accent)}.card.streak-card{--col:var(--flame)}.card.todo-card{--col:var(--c-pbm)}.card.heat-card{--col:var(--c-pk)}
+.card.goal-card{--col:var(--c-ppu)}.card.chart-card{--col:var(--c-pu)}.card.form-card{--col:var(--c-pbm)}.card.fc-card{--col:var(--c-lbe)}.card.add-card{--col:var(--c-ppu)}
+.card[class],.sub[class]{
+  background:linear-gradient(155deg,var(--gl),color-mix(in srgb,var(--col) 30%,transparent));
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  border:1.5px solid var(--gb);border-radius:24px;
+  box-shadow:0 12px 24px -12px color-mix(in srgb,var(--col) 80%,transparent),inset 0 2px 6px rgba(255,255,255,.5),inset 0 -10px 18px color-mix(in srgb,var(--col) 28%,transparent);
+  transition:transform .45s var(--spring)}
+.sub[class]{--col:var(--c);border-radius:20px}
+.card::before,.sub::before{content:"";position:absolute;left:18px;top:7px;width:32%;height:9px;border-radius:99px;background:linear-gradient(90deg,rgba(255,255,255,.8),rgba(255,255,255,0));pointer-events:none}
+.card:active,.sub:active{transform:scale(.985,1.012)}
+section:not([hidden]) .card,section:not([hidden]) .sub{animation:pop .6s var(--spring) both}
+section:not([hidden]) .card:nth-child(2),section:not([hidden]) .stack>:nth-child(2){animation-delay:.06s}
+section:not([hidden]) .card:nth-child(3),section:not([hidden]) .stack>:nth-child(3){animation-delay:.12s}
+@keyframes pop{0%{opacity:.2;transform:scale(.93,.9) translateY(10px)}60%{opacity:1;transform:scale(1.015,1.03)}100%{opacity:1;transform:none}}
+.btn{border-radius:999px;transition:transform .35s var(--spring)}
+.btn:active{transform:scale(.94,1.06)}
+.btn.primary{box-shadow:inset 0 2px 4px rgba(255,255,255,.55),0 6px 12px -6px color-mix(in srgb,var(--accent) 90%,transparent)}
+input[type=text],input[type=number],input[type=date],select{background:color-mix(in srgb,var(--surface) 55%,transparent);border-radius:14px;border-color:color-mix(in srgb,var(--fg) 14%,transparent)}
+.totals div{border-radius:16px;box-shadow:inset 0 2px 5px rgba(255,255,255,.55)}
+.totals div:nth-child(1){background:color-mix(in srgb,var(--flame) 38%,transparent)}
+.totals div:nth-child(2){background:color-mix(in srgb,var(--accent) 38%,transparent)}
+.totals div:nth-child(3){background:color-mix(in srgb,var(--c-pu) 38%,transparent)}
+.fc{background:color-mix(in srgb,var(--surface) 40%,transparent);border-radius:22px;transition:transform .4s var(--spring)}
+.fc:active{transform:scale(.97,1.03)}
+.fc.back[style]{background:color-mix(in srgb,var(--c) 32%,transparent)}
+.tabs{background:color-mix(in srgb,var(--surface) 62%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-top-color:var(--gb)}
+.bar{background:color-mix(in srgb,var(--fg) 10%,transparent)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.tabs a svg,.card,.sub{animation:none!important}}
 </style>
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px)}</style>
 </head>
